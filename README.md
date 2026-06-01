@@ -13,7 +13,7 @@ Features:
 5. Pulse Deinterleaving
 
 How To Run:
-python main.py
+Radar_signal_assignment.py
 
 Submitted by
 Shubham Singh
