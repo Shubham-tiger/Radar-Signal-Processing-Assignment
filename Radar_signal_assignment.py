@@ -246,10 +246,6 @@ def process_dataset(path):
 
 if __name__ == "__main__":
 
-    process_dataset(
-        r"C:\Users\shubh\PycharmProjects\PythonProject\dataset_A_capture.npy"
-    )
+    process_dataset("dataset_A_capture.npy")
 
-    process_dataset(
-        r"C:\Users\shubh\PycharmProjects\PythonProject\dataset_B_capture.npy"
-    )
+    process_dataset("dataset_B_capture.npy")
