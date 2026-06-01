@@ -5,7 +5,7 @@ FS = 1_000_000            # Sampling rate = 1 MHz
 C = 3e8                   # Speed of light
 
 
-
+#data loading
 def load_dataset(path):
     data = np.load(path)
 
@@ -18,7 +18,7 @@ def load_dataset(path):
     return data
 
 
-
+# SIGNAL POWER COMPUTATION
 
 def compute_power(data):
 
@@ -28,7 +28,7 @@ def compute_power(data):
     return power
 
 
-
+# MOVING AVERAGE SMOOTHING
 def moving_average(x, win_size=32):
 
     kernel = np.ones(win_size) / win_size
@@ -37,7 +37,7 @@ def moving_average(x, win_size=32):
 
 
 
-
+# PULSE DETECTION
 def detect_pulses(data):
 
     power = compute_power(data)
@@ -77,7 +77,7 @@ def extract_pulse(data, start, end):
     return data[:, start:end]
 
 
-
+# CARRIER FREQUENCY ESTIMATION
 def estimate_frequency(pulse, fs=FS):
 
     # Use channel-0 for frequency estimation
@@ -99,7 +99,7 @@ def estimate_frequency(pulse, fs=FS):
     return np.abs(carrier_freq)
 
 
-
+# PHASE DIFFERENCE
 def phase_difference(x1, x2):
 
     cross = np.vdot(x1, x2)
@@ -107,10 +107,7 @@ def phase_difference(x1, x2):
     return np.angle(cross)
 
 
-# ============================================================
 # DIRECTION OF ARRIVAL ESTIMATION
-# ============================================================
-
 def estimate_doa(pulse, carrier_freq):
 
     wavelength = C / carrier_freq
@@ -133,10 +130,7 @@ def estimate_doa(pulse, carrier_freq):
     return theta_deg
 
 
-# ============================================================
 # PRI ESTIMATION
-# ============================================================
-
 def estimate_pri(pulse_starts):
 
     if len(pulse_starts) < 2:
